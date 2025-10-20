@@ -1,0 +1,221 @@
+-- Mathematical functions demonstration
+-- This example showcases various mathematical concepts and algorithms
+
+-- Check if a number is prime
+func pub IsPrime { n : number ! } [
+    -- Numbers less than 2 are not prime
+    if { $n < 2 } [
+        false
+    ] else [
+        -- Check divisibility from 2 to sqrt(n)
+        -- We'll check up to n/2 for simplicity
+        is_prime : true
+        i : 2
+
+        while { $i * $i <= $n } [
+            if { $n % $i == 0 } [
+                is_prime : false
+            ]
+            i : $i + 1
+        ]
+
+        $is_prime
+    ]
+]
+
+-- Calculate the nth Fibonacci number (0-indexed)
+func pub Fibonacci { n : number ! } [
+    if { $n <= 1 } [
+        $n
+    ] else [
+        -- Iterative approach for efficiency
+        prev : 0
+        curr : 1
+        i : 2
+
+        while { $i <= $n } [
+            next : $prev + $curr
+            prev : $curr
+            curr : $next
+            i : $i + 1
+        ]
+
+        $curr
+    ]
+]
+
+-- Calculate Greatest Common Divisor using Euclidean algorithm
+func pub GCD { a : number !, b : number ! } [
+    -- Make sure both numbers are positive
+    x : $a
+    y : $b
+
+    if { $x < 0 } [
+        x : 0 - $x
+    ]
+
+    if { $y < 0 } [
+        y : 0 - $y
+    ]
+
+    -- Euclidean algorithm
+    while { $y != 0 } [
+        temp : $y
+        y : $x % $y
+        x : $temp
+    ]
+
+    $x
+]
+
+-- Calculate power: base^exponent (for non-negative integer exponents)
+func pub Power { base : number !, exponent : number ! } [
+    if { $exponent == 0 } [
+        1
+    ] else [
+        result : 1
+        i : 0
+
+        while { $i < $exponent } [
+            result : $result * $base
+            i : $i + 1
+        ]
+
+        $result
+    ]
+]
+
+-- Calculate sum of numbers from 1 to n
+func pub SumToN { n : number ! } [
+    -- Using the formula: n * (n + 1) / 2
+    $n * ($n + 1) / 2
+]
+
+-- Calculate sum of squares from 1 to n
+func pub SumOfSquares { n : number ! } [
+    -- Using the formula: n * (n + 1) * (2n + 1) / 6
+    $n * ($n + 1) * (2 * $n + 1) / 6
+]
+
+-- Calculate absolute value
+func pub Abs { n : number ! } [
+    if { $n < 0 } [
+        0 - $n
+    ] else [
+        $n
+    ]
+]
+
+-- Calculate minimum of two numbers
+func pub Min { a : number !, b : number ! } [
+    if { $a < $b } [
+        $a
+    ] else [
+        $b
+    ]
+]
+
+-- Calculate maximum of two numbers
+func pub Max { a : number !, b : number ! } [
+    if { $a > $b } [
+        $a
+    ] else [
+        $b
+    ]
+]
+
+-- Main function to demonstrate all mathematical operations
+func pub main {} [
+    print { '=== Mathematical Functions Demo ===' }
+    print { '' }
+
+    -- Prime number checking
+    print { '--- Prime Number Checking ---' }
+    num : 17
+    result : call { IsPrime, $num }
+    print { 'Is ', $num, ' prime? ', $result }
+
+    num : 20
+    result : call { IsPrime, $num }
+    print { 'Is ', $num, ' prime? ', $result }
+
+    print { '' }
+
+    -- Fibonacci sequence
+    print { '--- Fibonacci Sequence ---' }
+    for { i : 0, $i + 1, $i <= 10 } [
+        fib : call { Fibonacci, $i }
+        print { 'Fibonacci(', $i, ') = ', $fib }
+    ]
+
+    print { '' }
+
+    -- GCD calculation
+    print { '--- Greatest Common Divisor ---' }
+    a : 48
+    b : 18
+    gcd : call { GCD, $a, $b }
+    print { 'GCD(', $a, ', ', $b, ') = ', $gcd }
+
+    a : 100
+    b : 35
+    gcd : call { GCD, $a, $b }
+    print { 'GCD(', $a, ', ', $b, ') = ', $gcd }
+
+    print { '' }
+
+    -- Power calculation
+    print { '--- Power (Exponentiation) ---' }
+    base : 2
+    exp : 10
+    pow : call { Power, $base, $exp }
+    print { $base, '^', $exp, ' = ', $pow }
+
+    base : 3
+    exp : 4
+    pow : call { Power, $base, $exp }
+    print { $base, '^', $exp, ' = ', $pow }
+
+    print { '' }
+
+    -- Sum formulas
+    print { '--- Sum Formulas ---' }
+    n : 10
+    sum : call { SumToN, $n }
+    print { 'Sum of 1 to ', $n, ' = ', $sum }
+
+    sum_sq : call { SumOfSquares, $n }
+    print { 'Sum of squares 1 to ', $n, ' = ', $sum_sq }
+
+    n : 100
+    sum : call { SumToN, $n }
+    print { 'Sum of 1 to ', $n, ' = ', $sum }
+
+    print { '' }
+
+    -- Min/Max operations
+    print { '--- Min/Max Operations ---' }
+    x : 42
+    y : 17
+    min_val : call { Min, $x, $y }
+    max_val : call { Max, $x, $y }
+    print { 'Min(', $x, ', ', $y, ') = ', $min_val }
+    print { 'Max(', $x, ', ', $y, ') = ', $max_val }
+
+    print { '' }
+
+    -- Absolute value
+    print { '--- Absolute Value ---' }
+    neg : 0 - 25
+    abs_val : call { Abs, $neg }
+    print { 'Abs(', $neg, ') = ', $abs_val }
+
+    pos : 42
+    abs_val : call { Abs, $pos }
+    print { 'Abs(', $pos, ') = ', $abs_val }
+
+    print { '' }
+    print { '=== Demo Complete ===' }
+
+    'ok'
+]
